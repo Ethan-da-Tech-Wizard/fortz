@@ -236,12 +236,21 @@ function setupDragAndDrop() {
         fortArea.classList.remove('drag-over');
     });
 
-    // On drop, read back what dragstart stored and add it exactly like a click would.
+    // Allowlist of valid (type, emoji) pairs from the palette so arbitrary external
+    // drag-and-drop text cannot inject untrusted items into the fort.
+    const allowedMaterials = new Set(
+        Array.from(materials, mat => `${mat.dataset.type}|${mat.dataset.emoji}`)
+    );
+
+    // On drop, read back what dragstart stored and add it only if it matches a known material.
     fortArea.addEventListener('drop', (e) => {
         e.preventDefault();
         fortArea.classList.remove('drag-over');
         const emoji = e.dataTransfer.getData('text/plain');
         const type = e.dataTransfer.getData('type');
+        if (!allowedMaterials.has(`${type}|${emoji}`)) {
+            return;
+        }
         addToFort(emoji, type);
     });
 }
@@ -309,9 +318,15 @@ function renderFort() {
         hint.style.display = 'none';
     }
 
-    container.innerHTML = gameState.fortItems.map((item, i) =>
-        `<span class="fort-item" onclick="removeFortItem(${i})" title="Click to remove">${item.emoji}</span>`
-    ).join('');
+    container.textContent = '';
+    gameState.fortItems.forEach((item, i) => {
+        const span = document.createElement('span');
+        span.className = 'fort-item';
+        span.title = 'Click to remove';
+        span.textContent = item.emoji;
+        span.addEventListener('click', () => removeFortItem(i));
+        container.appendChild(span);
+    });
 }
 
 // Remove by array index, then restore the hint if the fort is now empty.
@@ -440,7 +455,7 @@ function updateCharacterPreview() {
  */
 function renderPlayScene() {
     const fortRoof = document.getElementById('fort-roof');
-    fortRoof.innerHTML = gameState.fortItems.map(i => i.emoji).join(' ') || '~ Your Fort ~';
+    fortRoof.textContent = gameState.fortItems.map(i => i.emoji).join(' ') || '~ Your Fort ~';
 
     // Only the FIRST blanket placed tints the room (the scene has a single background);
     // with no blanket the stylesheet's default background stays.

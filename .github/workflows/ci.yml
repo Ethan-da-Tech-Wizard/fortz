@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   pull_request:
-    branches: ["main"]
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,18 +16,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+      - name: Validate JavaScript syntax
+        run: |
+          for f in *.js; do
+            node --check "$f"
+          done
 
-      - name: Check JavaScript syntax
-        run: node --check game.js
+      - name: Validate Python syntax
+        run: |
+          python3 -m py_compile tests/*.py
+
+      - name: Verify Content-Security-Policy meta tag
+        run: |
+          grep -q 'http-equiv="Content-Security-Policy"' index.html
+          ! grep -qE "eval\(|new Function\(" game.js
 
       - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          python3 -m unittest discover -s tests -v

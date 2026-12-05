@@ -31,8 +31,8 @@
     <meta charset="UTF-8">
     <!-- Viewport configuration for responsive mobile and desktop scaling -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Restrict resource origins and disable external network requests -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'">
+    <!-- Strict offline-safe Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
 
     <!-- Tab title; tests do not depend on it. -->
     <title>Fort Builder Game!</title>

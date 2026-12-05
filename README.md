@@ -3,16 +3,11 @@
 [![CI](https://github.com/Ethan-da-Tech-Wizard/fortz/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/fortz/actions/workflows/ci.yml)
 
 > **Programmer:** Ethan Kilmer  
-> **Last Modified:** 11/08/2026  
 > **Architecture:** Zero-dependency vanilla HTML5, CSS3, and JavaScript (ES6+)
 
 A playful, interactive drag-and-drop web game where kids build their dream blanket fort, pick an inventory of toys, customize their avatar, and play inside the fort with 8 built-in educational mini-games.
 
----
-
-## Live Gameplay Screenshot
-
-![Fort Builder live gameplay screenshot](assets/live-gameplay-screenshot.png)
+![Fort Builder Live App Screenshot](assets/live-app-screenshot.png)
 
 ---
 
